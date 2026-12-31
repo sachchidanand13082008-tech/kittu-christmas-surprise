@@ -1,11 +1,206 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#102b24" />
-    <meta name="description" content="A little Christmas surprise made especially for Kittu." />
-    <title>A Christmas Surprise for Kittu ❤️</title>
-  </head>
-  <body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170f32">
+<title>A Little Universe for Kittu ❤️</title>
+<style>
+:root{--night:#100b25;--purple:#251747;--pink:#ffb9dc;--lav:#d9c7ff;--gold:#ffe6a8;--white:#fff8ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--white);font-family:Georgia,"Times New Roman",serif;background:radial-gradient(ellipse at 50% 0%,#45306e 0%,#21163f 35%,#100b25 75%);min-height:100vh;overflow-x:hidden}
+button{font:inherit}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;opacity:.7;animation:twinkle 2.8s infinite alternate}
+@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
+main{position:relative;z-index:1;max-width:760px;margin:auto;padding:18px 16px 70px}
+.hero{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 8px}
+.moon{font-size:65px;filter:drop-shadow(0 0 22px #ffe6a8);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;font:11px Arial,sans-serif;color:#e5d4ff;margin:22px 0 12px}
+h1{font-size:clamp(38px,9vw,68px);line-height:1.05;margin:0;color:#ffe0f0;text-shadow:0 0 25px #e7a4ff66}
+.subtitle{font-size:18px;line-height:1.6;color:#e8dcff;max-width:470px;margin:18px auto 26px}
+.primary,.soft,.wish,.letter,.choice{border:1px solid #f5c5e777;color:#fff;background:linear-gradient(135deg,#9b65bd,#d66f9f);border-radius:999px;padding:14px 23px;cursor:pointer;box-shadow:0 8px 25px #08041466;transition:.2s}
+.primary:hover,.soft:hover,.wish:hover,.letter:hover,.choice:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.soft{background:#ffffff12;border-color:#d9c7ff66}
+section{margin:26px 0;padding:25px 19px;border:1px solid #e5c8ff30;border-radius:24px;background:linear-gradient(145deg,#ffffff12,#ffffff06);backdrop-filter:blur(8px);box-shadow:0 15px 45px #08041430}
+.section-tag{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#f5c6e7}
+h2{font-size:30px;color:#ffe0f0;margin:9px 0 12px}
+p{line-height:1.65;color:#e8def7}
+.center{text-align:center}
+.character{font-size:76px;display:inline-block;animation:bob 2.2s ease-in-out infinite;filter:drop-shadow(0 0 18px #ffb9dc66)}
+@keyframes bob{50%{transform:translateY(-9px) rotate(3deg)}}
+.speech{background:#fff0fa;color:#56385f;border-radius:18px;padding:13px 16px;display:inline-block;max-width:290px;line-height:1.5;margin:5px auto 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.letter{border-radius:18px;background:linear-gradient(145deg,#684b8d,#392858);padding:18px 12px;min-height:105px}
+.letter span{display:block;font-size:27px;margin-bottom:7px}
+.letter small{display:block;color:#f5e8ff;line-height:1.35}
+.modal{display:none;position:fixed;inset:0;background:#090615dd;z-index:5;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal-card{max-width:440px;width:100%;background:linear-gradient(145deg,#493365,#211631);border:1px solid #f7c8e777;border-radius:24px;padding:27px;text-align:center;box-shadow:0 20px 70px #0009}
+.modal-card h3{font-size:27px;color:#ffe0f0;margin:8px 0}
+.modal-card p{white-space:pre-line}
+.close{margin-top:10px}
+.wishes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.wish{border-radius:16px;padding:14px 5px;background:#ffffff10;border-color:#e8cfff44;font-size:14px}
+.wish span{display:block;font-size:25px;margin-bottom:5px}
+.wish.opened{background:#d98bb733;border-color:#ffc9e9}
+.riddle{background:#ffffff0d;padding:17px;border-radius:17px;margin:12px 0}
+input{width:100%;padding:13px 15px;border-radius:12px;border:1px solid #e7c8ff66;background:#160f2b;color:white;font-size:16px;margin:8px 0}
+#feedback{min-height:25px;color:#ffe6a8}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}
+.timebox{background:#ffffff12;border:1px solid #e8cfff44;border-radius:15px;padding:13px 4px}
+.timebox strong{display:block;font: bold 27px Arial,sans-serif;color:#ffe0f0}
+.timebox small{font:10px Arial,sans-serif;letter-spacing:1px;color:#ddcbed}
+.final-note{font-size:20px;color:#ffe0f0;line-height:1.6}
+footer{text-align:center;color:#b9a9d0;font:12px Arial,sans-serif;padding:25px 0}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:4}
+.hidden{display:none}
+@media(max-width:380px){.grid{gap:8px}.letter{padding:14px 8px}.wishes{gap:7px}.wish{font-size:12px}.timebox strong{font-size:22px}}
+</style>
+</head>
+<body>
+<div id="stars"></div><canvas id="fireworks"></canvas>
+<main>
+  <header class="hero" id="top">
+    <div class="moon">🌙</div>
+    <div class="eyebrow">a tiny universe · made just for you</div>
+    <h1>Hi, Kittu! <span>❤️</span></h1>
+    <p class="subtitle">Somewhere among all the stars, one little universe is celebrating because it has you in it.</p>
+    <button class="primary" onclick="document.getElementById('welcome').scrollIntoView({behavior:'smooth'})">Enter your little universe ✨</button>
+    <p style="font-size:12px;color:#c7b5e1;margin-top:24px">A New Year surprise, wrapped with love</p>
+  </header>
+
+  <section id="welcome" class="center">
+    <div class="character">🐻</div>
+    <div class="speech">Psst, Kittu! Your favourite human has hidden a few surprises here. Shall we find them? 💗</div>
+    <div><button class="soft" onclick="document.getElementById('letters').scrollIntoView({behavior:'smooth'})">Let's explore</button></div>
+  </section>
+
+  <section id="letters">
+    <div class="section-tag">little notes from my heart</div>
+    <h2>Secret love letters 💌</h2>
+    <p>Every envelope holds a tiny reminder. Tap one whenever you need a smile.</p>
+    <div class="grid" id="letterGrid"></div>
+  </section>
+
+  <section id="treasure">
+    <div class="section-tag">a little game for you</div>
+    <h2>The starlight treasure hunt 🔎</h2>
+    <p>Three tiny riddles stand between you and a secret message. Take your time, clever girl!</p>
+    <div class="riddle">
+      <p><b>Clue 1 of 3</b><br>I'm bright in the night, far away but in sight. What am I?</p>
+      <input id="answer1" placeholder="Your answer..." autocomplete="off">
+      <button class="soft" onclick="checkAnswer(1)">Unlock clue 2</button>
+    </div>
+    <div class="riddle hidden" id="riddle2">
+      <p><b>Clue 2 of 3</b><br>I have hands but cannot clap, and I count every second. What am I?</p>
+      <input id="answer2" placeholder="Your answer..." autocomplete="off">
+      <button class="soft" onclick="checkAnswer(2)">Unlock clue 3</button>
+    </div>
+    <div class="riddle hidden" id="riddle3">
+      <p><b>Clue 3 of 3</b><br>You can't hold me, but you can make me. I become a memory. What am I?</p>
+      <input id="answer3" placeholder="Your answer..." autocomplete="off">
+      <button class="soft" onclick="checkAnswer(3)">Find the treasure</button>
+    </div>
+    <p id="feedback" aria-live="polite"></p>
+    <div id="treasurePrize" class="hidden center">
+      <div style="font-size:42px">🏆💗</div>
+      <h3 style="color:#ffe0f0">You found it, Kittu!</h3>
+      <p>Here's the treasure: no matter how many stars there are in the sky, you will always be my favourite little wonder.</p>
+    </div>
+  </section>
+
+  <section id="wishes">
+    <div class="section-tag">twelve little hopes</div>
+    <h2>12 wishes for your 2027 🌷</h2>
+    <p>Tap each star to reveal a wish. May the year ahead be gentle, bright and full of beautiful beginnings.</p>
+    <div class="wishes" id="wishGrid"></div>
+    <p class="center" id="wishCount">0 of 12 wishes discovered ✨</p>
+  </section>
+
+  <section id="countdown" class="center">
+    <div class="section-tag">the next chapter begins</div>
+    <h2>Counting down to 2027 ✨</h2>
+    <p>One year ends. A brand-new chapter begins. And I hope it brings you a thousand reasons to smile.</p>
+    <div class="timer">
+      <div class="timebox"><strong id="days">--</strong><small>DAYS</small></div>
+      <div class="timebox"><strong id="hours">--</strong><small>HOURS</small></div>
+      <div class="timebox"><strong id="minutes">--</strong><small>MINUTES</small></div>
+      <div class="timebox"><strong id="seconds">--</strong><small>SECONDS</small></div>
+    </div>
+    <p id="countdownMessage" style="color:#ffe6a8">The magic is getting closer...</p>
+    <button class="soft" onclick="startFireworks(true)">Preview the fireworks 🎆</button>
+  </section>
+
+  <section id="finale" class="center">
+    <div class="section-tag">a wish for midnight</div>
+    <div style="font-size:48px">🎇💫🎆</div>
+    <h2>Happy New Year, Kittu!</h2>
+    <p class="final-note">May 2027 bring you courage for your dreams, peace for your heart, laughter in ordinary moments and magic in unexpected places.</p>
+    <p>I can't promise that every day will be perfect. But I hope you never forget how special you are, how much you deserve happiness, and how grateful I am to have you in my world.</p>
+    <p style="font-size:24px;color:#ffd3e8">Here's to another year of smiles. ❤️</p>
+    <button class="primary" onclick="startFireworks(true)">Make a little wish 🎆</button>
+    <p style="font-size:12px;margin-top:18px">Made with a whole lot of love, just for Kittu.</p>
+  </section>
+  <footer>Under the same sky, wishing you the brightest year. 🌙</footer>
+</main>
+
+<div class="modal" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="if(event.target===this)closeLetter()">
+  <div class="modal-card">
+    <div style="font-size:38px">💌</div>
+    <h3 id="modalTitle">A little note</h3>
+    <p id="modalText"></p>
+    <button class="soft close" onclick="closeLetter()">Keep this close ❤️</button>
+  </div>
+</div>
+<script>
+const starField=document.getElementById('stars');
+for(let i=0;i<115;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*3)+'s';s.style.opacity=(.25+Math.random()*.7);starField.appendChild(s)}
+
+const letters=[
+["Open when you miss me","🌙","If you are missing me, look up at the same sky. Somewhere beneath it, someone is smiling because you exist. Sending you the biggest hug."],
+["Open when you feel low","🧸","Take a breath, sweetheart. You do not have to have everything figured out today. Rest, be gentle with yourself, and remember how capable you are."],
+["Open when you need a smile","🌻","Official reminder: your smile is precious, your laugh is contagious, and you are ridiculously easy to adore. Now please smile a little!"],
+["Open when you doubt yourself","⭐","You are stronger than you think and more capable than you realise. Keep going at your own pace. I believe in you."],
+["Open on a new beginning","🎀","May this new chapter surprise you with kind people, brave moments, lovely opportunities and dreams that slowly become real."]
+];
+const letterGrid=document.getElementById('letterGrid');
+letters.forEach((l,i)=>{let b=document.createElement('button');b.className='letter';b.innerHTML=`<span>${l[1]}</span><small>${l[0]}</small>`;b.onclick=()=>openLetter(i);letterGrid.appendChild(b)});
+function openLetter(i){document.getElementById('modalTitle').textContent=letters[i][0];document.getElementById('modalText').textContent=letters[i][2];document.getElementById('letterModal').classList.add('show')}
+function closeLetter(){document.getElementById('letterModal').classList.remove('show')}
+
+const answers=[["star","a star","stars"],["clock","a clock","watch"],["memory","a memory"]];
+let progress=0;
+function checkAnswer(n){
+ const val=document.getElementById('answer'+n).value.trim().toLowerCase().replace(/[.!?]/g,'');
+ if(answers[n-1].includes(val)){
+   document.getElementById('feedback').textContent=n===3?"All clues solved! Your treasure is ready. 💗":"That's right! A new clue has appeared. ✨";
+   if(n<3)document.getElementById('riddle'+(n+1)).classList.remove('hidden');
+   else document.getElementById('treasurePrize').classList.remove('hidden');
+ }else{document.getElementById('feedback').textContent="Not quite! Take another guess, you can do it. 💫"}
+}
+const wishes=[
+["🌸","A year filled with happiness."],["📚","Beautiful learning and discoveries."],["🌈","Hope on the difficult days."],["🦋","Confidence to become yourself."],["🌻","A thousand reasons to smile."],["🎨","Creativity in everything you do."],["🌍","New places and adventures."],["💫","Dreams that move closer."],["☕","Peace in little everyday moments."],["🤍","People who treat your heart kindly."],["🏆","Proud moments and achievements."],["❤️","Love, warmth and unforgettable memories."]
+];
+let opened=0;const wishGrid=document.getElementById('wishGrid');
+wishes.forEach((w,i)=>{let b=document.createElement('button');b.className='wish';b.innerHTML=`<span>✦ ${i+1}</span>Tap to reveal`;b.onclick=()=>{if(!b.classList.contains('opened')){b.classList.add('opened');b.innerHTML=`<span>${w[0]}</span>${w[1]}`;opened++;document.getElementById('wishCount').textContent=opened+' of 12 wishes discovered ✨'}};wishGrid.appendChild(b)});
+
+function updateCountdown(){
+ const target=new Date('2027-01-01T00:00:00+05:30').getTime(),now=Date.now(),diff=target-now;
+ if(diff<=0){['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='00');document.getElementById('countdownMessage').textContent='Welcome to 2027, Kittu! The magic is here. ❤️';return}
+ const d=Math.floor(diff/86400000),h=Math.floor(diff%86400000/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);
+ document.getElementById('days').textContent=String(d).padStart(2,'0');document.getElementById('hours').textContent=String(h).padStart(2,'0');document.getElementById('minutes').textContent=String(m).padStart(2,'0');document.getElementById('seconds').textContent=String(s).padStart(2,'0');
+}
+updateCountdown();setInterval(updateCountdown,1000);
+
+const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');let particles=[],raf=null;
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+resize();addEventListener('resize',resize);
+function burst(x,y){const colors=['#ffc4e1','#ffe8a6','#d9c7ff','#ffffff','#ff8fc8'];for(let i=0;i<65;i++){let a=Math.random()*Math.PI*2,sp=1+Math.random()*4;particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:65+Math.random()*25,color:colors[Math.floor(Math.random()*colors.length)],r:1+Math.random()*2})}}
+function animate(){ctx.clearRect(0,0,innerWidth,innerHeight);particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.99;p.life--;ctx.globalAlpha=Math.min(1,p.life/35);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;if(particles.length)raf=requestAnimationFrame(animate);else{cancelAnimationFrame(raf);raf=null}}
+function startFireworks(showMessage=false){for(let i=0;i<5;i++)setTimeout(()=>{burst(innerWidth*(.18+Math.random()*.64),innerHeight*(.18+Math.random()*.48));if(!raf)animate()},i*350);if(showMessage){document.getElementById('countdownMessage').textContent='A sky full of wishes, just for you, Kittu! ❤️'}}
+</script>
+</body>
 </html>
